@@ -1,0 +1,269 @@
+/* ==========================================================================
+   AVEN — style.css
+   1 Tokens · 2 Base · 3 Shared · 4 Navigation · 5 Hero · 6 Story
+   7 Collection · 8 Newsletter · 9 Footer · 10 Motion preferences
+   Breakpoints: 1100px (tablet landscape) · 820px (tablet portrait / mobile) · 374px (small mobile)
+   ========================================================================== */
+
+/* 1. Tokens */
+:root {
+  --charcoal: #242424;
+  --slate: #555555;
+  --stone: #929292;
+  --silver: #D6D5D1;
+  --off: #F3F2EE;
+  --orange: #FF5A1F;
+  --line: rgba(214, 213, 209, .2);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 80px);
+  --ease: cubic-bezier(.2, .6, .2, 1);
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--charcoal); color: var(--off); font: 300 16px/1.65 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: .88; letter-spacing: -.02em; }
+em { font-style: italic; color: var(--orange); }
+section { position: relative; }
+figure { position: relative; overflow: hidden; background: var(--slate); }
+img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* 3. Shared components */
+.wordmark { font: 400 22px var(--serif); letter-spacing: .6em; }
+.wordmark--lg { font-size: clamp(1.8rem, 5vw, 4rem); }
+.label, .eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--stone); }
+.eyebrow { color: var(--off); }
+
+.btn, .link { display: inline-flex; align-items: center; gap: .9rem; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.btn { min-height: 48px; padding: 0 1.6rem; border: 1px solid var(--silver); transition: background .5s, color .5s, border-color .5s; }
+.btn--small { min-height: 40px; padding: 0 1.2rem; letter-spacing: .16em; }
+.btn:hover { background: var(--off); border-color: var(--off); color: var(--charcoal); }
+.link { padding-block: .6rem; border-bottom: 1px solid var(--stone); transition: border-color .4s; }
+.link:hover { border-color: var(--orange); }
+.btn i, .link i { font-style: normal; color: var(--orange); transition: transform .5s var(--ease); }
+.btn:hover i, .link:hover i { transform: translateX(6px); }
+
+/* Reveal animations only apply when JavaScript is running (.js on <html>); otherwise content is simply visible */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.img-reveal { background: transparent; }
+.js .img-reveal img { clip-path: inset(0 0 100% 0); transform: scale(1.12); transition: clip-path 1.6s var(--ease), transform 2s var(--ease); }
+.js .img-reveal.in img { clip-path: inset(0); transform: none; }
+
+/* 4. Navigation */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 80;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: 26px var(--gutter);
+  transition: background .5s, padding .5s;
+}
+.nav.is-scrolled { background: rgba(36, 36, 36, .94); padding-block: 14px; border-bottom: 1px solid var(--line); }
+.nav__links { display: flex; gap: clamp(1.4rem, 3vw, 3rem); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+.nav__links a { padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .4s; }
+.nav__links a:hover { border-color: var(--orange); }
+.nav__toggle { display: none; }
+.is-menu-open { overflow: hidden; }
+
+@media (max-width: 820px) {
+  .nav { padding: 14px var(--gutter); flex-wrap: wrap; row-gap: .2rem; }
+  .nav .btn { display: none; }
+  .wordmark { position: relative; z-index: 3; font-size: 19px; }
+  /* Without JavaScript the links sit in a small row under the wordmark */
+  .nav__links { order: 3; width: 100%; gap: 1.4rem; font-size: 10px; }
+  .nav.is-scrolled { padding-block: 10px; }
+}
+
+/* With JavaScript (.js) the mobile links collapse into a full-screen menu */
+@media (max-width: 820px) {
+  .js .nav { flex-wrap: nowrap; }
+  .js .nav__toggle {
+    position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 7px;
+    width: 48px; height: 48px; margin-right: -12px; padding: 0 12px; background: none; border: 0; color: var(--off); cursor: pointer;
+  }
+  .js .nav__toggle span { display: block; height: 1px; background: currentColor; transition: transform .5s var(--ease), width .4s; }
+  .js .nav__toggle span:first-child { width: 28px; }
+  .js .nav__toggle span:last-child { width: 18px; }
+  .is-menu-open .nav__toggle span:first-child { width: 26px; transform: translateY(4px) rotate(45deg); }
+  .is-menu-open .nav__toggle span:last-child { width: 26px; transform: translateY(-4px) rotate(-45deg); }
+
+  .js .nav__links {
+    position: fixed; inset: 0; z-index: 2; order: 0; width: auto; height: 100vh; height: 100dvh;
+    flex-direction: column; justify-content: center; align-items: flex-start; gap: .2rem; padding: 0 var(--gutter);
+    background: var(--charcoal); font-size: inherit; letter-spacing: 0; text-transform: none; overscroll-behavior: contain;
+    opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s;
+  }
+  .is-menu-open .nav__links { opacity: 1; visibility: visible; transition: opacity .5s; }
+  .js .nav__links a {
+    min-height: 52px; border: 0; font: 300 clamp(2.4rem, 11vw, 4rem)/1.15 var(--serif);
+    opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s, color .3s;
+  }
+  .is-menu-open .nav__links a { opacity: 1; transform: none; }
+  .is-menu-open .nav__links a:nth-child(2) { transition-delay: .07s; }
+  .is-menu-open .nav__links a:nth-child(3) { transition-delay: .14s; }
+  .js .nav__links a:hover { color: var(--orange); }
+}
+
+/* 5. Hero: one edge-to-edge photograph; the bottle sits right, the headline left */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(100vh, 640px); min-height: max(100svh, 640px); overflow: hidden; background: var(--charcoal); }
+.hero__photo { position: absolute; inset: 0; background: var(--charcoal); }
+.hero__photo img {
+  position: absolute; top: 0; left: 22%; width: 78%; max-width: none; height: 100%; object-position: 50% 16%;
+  /* The photograph dissolves into the charcoal on its left side: no edge, no overlay rectangle */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 8%, rgba(0, 0, 0, .75) 20%, #000 36%);
+          mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 8%, rgba(0, 0, 0, .75) 20%, #000 36%);
+  filter: grayscale(1) contrast(1.05) brightness(1.1);
+  animation: settle 2.4s var(--ease) both;
+}
+/* Soft shading for legibility: a light veil behind the headline and a gradient to the floor */
+.hero__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(36, 36, 36, .5) 0, transparent 46%), linear-gradient(0deg, rgba(36, 36, 36, .6), transparent 40%);
+}
+@keyframes settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+
+.hero__content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1.4rem, 3vh, 2.4rem); padding: 0 var(--gutter) clamp(48px, 11vh, 120px); }
+.hero__title { font-size: clamp(3.6rem, 13vw, 13rem); line-height: .82; letter-spacing: -.035em; text-shadow: 0 2px 40px rgba(0, 0, 0, .4); }
+.hero__title span { display: block; opacity: 0; transform: translateY(50px); animation: rise 1.6s var(--ease) forwards; }
+.hero__title span:nth-child(1) { animation-delay: .25s; }
+.hero__title span:nth-child(2) { animation-delay: .45s; padding-left: .1em; }
+.hero__title span:nth-child(3) { animation-delay: .65s; }
+.eyebrow { opacity: 0; animation: rise 1.4s .1s var(--ease) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.hero__meta { position: absolute; right: var(--gutter); bottom: clamp(32px, 6vh, 64px); z-index: 2; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--silver); }
+.hero__meta span { margin-right: 1rem; padding-right: 1rem; border-right: 1px solid var(--stone); color: var(--orange); }
+
+@media (max-width: 820px) {
+  .hero__photo img { left: 0; width: 100%; object-position: 52% 50%; -webkit-mask-image: none; mask-image: none; filter: grayscale(1) contrast(1.05) brightness(1.4); }
+  .hero__photo::after { background: linear-gradient(0deg, var(--charcoal) 0, rgba(36, 36, 36, .55) 38%, transparent 70%); }
+  .hero__title { font-size: clamp(3.4rem, 20vw, 10rem); }
+  .hero__content { padding-bottom: 8vh; }
+  .hero__meta { display: none; }
+}
+
+/* 6. Story: portrait fills the left half edge to edge; text and botanical stack on the right */
+.story { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; min-height: max(100vh, 760px); border-top: 1px solid var(--line); }
+.story__portrait { grid-row: 1 / 3; background: transparent; }
+.story__portrait img { object-position: 50% 25%; }
+.story__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; padding: clamp(64px, 11vh, 130px) var(--gutter) clamp(48px, 8vh, 96px) clamp(28px, 5vw, 80px); }
+.story__text h2 { font-size: clamp(3rem, 7vw, 8.5rem); }
+.story__text em { display: block; padding-left: .7em; }
+.story__text p:not(.label) { max-width: 30ch; font: 400 clamp(1.1rem, 1.5vw, 1.4rem)/1.45 var(--serif); color: var(--silver); }
+.story__botanical { min-height: 44vh; background: transparent; }
+.story__botanical img { object-position: 50% 28%; }
+
+@media (max-width: 820px) {
+  .story { display: block; min-height: 0; }
+  .story__portrait { aspect-ratio: 4 / 5; }
+  .story__text { padding: 14vw var(--gutter); }
+  .story__text h2 { font-size: clamp(3.2rem, 15vw, 8rem); }
+  .story__botanical { min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* 7. Collection: a header, then three full-width campaign panels */
+.collection { border-top: 1px solid var(--line); }
+.collection__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding: clamp(72px, 12vh, 140px) var(--gutter) clamp(40px, 7vh, 80px); }
+.collection__head h2 { font-size: clamp(3.2rem, 10vw, 11rem); }
+.collection__head div { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 26ch; }
+.collection__head p { font: 400 1.3rem/1.4 var(--serif); color: var(--silver); }
+
+.fragrance { position: relative; display: grid; min-height: max(88vh, 620px); border-top: 1px solid var(--line); overflow: hidden; }
+.fragrance__photo { background: transparent; }
+.fragrance__photo img { transition: transform 1.8s var(--ease); }
+.fragrance__text { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: .8rem; padding: clamp(40px, 7vh, 88px) var(--gutter); }
+.fragrance__text .label { margin-bottom: auto; color: var(--silver); font-weight: 400; text-shadow: 0 1px 10px rgba(36, 36, 36, .6); }
+.fragrance__text h3, .fragrance__text p { text-shadow: 0 2px 24px rgba(36, 36, 36, .35); }
+.fragrance__text h3 { font-size: clamp(3.6rem, 8vw, 10rem); }
+.fragrance__text p { font: italic 1.5rem var(--serif); color: var(--silver); }
+.fragrance__text .link { margin-top: 1rem; }
+
+/* NOIR: image left (7/12), text panel right */
+.fragrance--noir { grid-template-columns: 7fr 5fr; }
+.fragrance--noir img { object-position: 52% 55%; filter: grayscale(1) contrast(1.05) brightness(1.18); }
+/* BLANC: text panel left, image right (7/12) bleeding to the edge */
+.fragrance--blanc { grid-template-columns: 5fr 7fr; }
+.fragrance--blanc .fragrance__text { background: var(--slate); }
+.fragrance--blanc img { object-position: 45% 40%; filter: grayscale(1) contrast(1.02) brightness(.94); }
+/* ÉCLAT: full-width image with the name set into it */
+.fragrance--eclat { grid-template-columns: 1fr; }
+.fragrance--eclat .fragrance__photo, .fragrance--eclat .fragrance__text { grid-area: 1 / 1; }
+.fragrance--eclat .fragrance__text { z-index: 2; justify-content: flex-end; }
+.fragrance--eclat .fragrance__text .label { margin-bottom: auto; }
+/* Scrims: dark at the top (for N°03), dark bottom-left (for the name), clear in the middle for the bottle */
+.fragrance--eclat .fragrance__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(36, 36, 36, .7) 0, rgba(36, 36, 36, .25) 18%, transparent 34%),
+    linear-gradient(0deg, rgba(36, 36, 36, .88), transparent 58%),
+    linear-gradient(90deg, rgba(36, 36, 36, .55), transparent 55%);
+}
+.fragrance--eclat img { object-position: 52% 55%; }
+
+@media (hover: hover) {
+  .fragrance:hover img { transform: scale(1.04); }
+}
+@media (max-width: 820px) {
+  .collection__head { flex-direction: column; align-items: flex-start; padding-block: 16vw 10vw; }
+  .collection__head h2 { font-size: clamp(3rem, 13vw, 8rem); }
+  .collection__head div { max-width: none; }
+  .fragrance, .fragrance--noir, .fragrance--blanc { grid-template-columns: 1fr; min-height: 0; }
+  .fragrance__photo { aspect-ratio: 4 / 5; }
+  .fragrance__text { gap: .6rem; padding-block: 12vw; }
+  .fragrance__text .label { margin-bottom: 1rem; }
+  .fragrance__text h3 { font-size: clamp(3.4rem, 17vw, 7rem); }
+  .fragrance--blanc .fragrance__photo { order: -1; aspect-ratio: 5 / 4; }
+  .fragrance--eclat { grid-template-columns: 1fr; }
+  .fragrance--eclat .fragrance__photo { aspect-ratio: 5 / 9; }
+  .fragrance--eclat .fragrance__text { padding-block: 8vw; }
+}
+
+/* 8. Newsletter */
+.newsletter { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2vw; align-items: end; padding: clamp(80px, 16vh, 180px) var(--gutter); border-top: 1px solid var(--line); background: #1d1d1d; }
+.newsletter__label { grid-column: 1 / -1; margin-bottom: 6vh; padding-left: 2.2rem; position: relative; }
+.newsletter__label::before { content: ""; position: absolute; left: 0; top: 50%; width: 1.4rem; height: 1px; background: var(--orange); }
+.newsletter h2 { grid-column: 1 / 8; font-size: clamp(3.2rem, 9vw, 10rem); }
+.newsletter__form-wrap { grid-column: 8 / 13; display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
+.newsletter__form-wrap p:first-child { font: 400 1.3rem/1.4 var(--serif); color: var(--silver); }
+
+#newsletter-form { display: flex; max-width: 100%; border: 1px solid var(--silver); }
+#newsletter-form input { flex: 1; min-width: 0; padding: 1rem 1.2rem; background: none; border: 0; outline-offset: -4px; font: 300 1rem var(--sans); color: var(--off); }
+#newsletter-form input::placeholder { color: var(--stone); }
+#newsletter-form button { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: 0 1.6rem; background: var(--orange); border: 0; color: #fff; font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .4s, color .4s; }
+#newsletter-form button:hover { background: var(--off); color: var(--charcoal); }
+#newsletter-form button:disabled { opacity: .5; cursor: wait; }
+.newsletter__interest { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--orange); }
+.status { min-height: 1.6em; font-size: 14px; color: var(--silver); }
+.status.error { color: #FF8F66; }
+
+@media (max-width: 820px) {
+  .newsletter { display: flex; flex-direction: column; align-items: stretch; gap: 2.4rem; padding-block: 18vw; }
+  .newsletter__label { margin-bottom: 0; }
+  .newsletter h2 { font-size: clamp(3rem, 14vw, 8rem); }
+}
+@media (max-width: 374px) {
+  #newsletter-form button { padding: 0 1rem; letter-spacing: .1em; }
+  #newsletter-form input { padding: 1rem .9rem; }
+}
+
+/* 9. Footer */
+.footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.4rem 3rem; align-items: start; padding: 8vh var(--gutter) 5vh; border-top: 1px solid var(--line); }
+.footer nav, .footer__social { display: flex; flex-direction: column; gap: .4rem; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+.footer nav a, .footer__social a { padding: .35rem 0; transition: color .3s; }
+.footer a:hover { color: var(--orange); }
+.footer a.is-unset { opacity: .6; }
+.footer > p { grid-column: 1 / -1; padding-top: 3vh; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .12em; color: var(--stone); }
+@media (max-width: 820px) {
+  .footer { grid-template-columns: 1fr 1fr; padding-block: 14vw 8vw; }
+  .footer .wordmark { grid-column: 1 / -1; }
+}
+
+/* 10. Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal, .eyebrow, .hero__title span, .js .nav__links a { opacity: 1; transform: none; }
+  .js .img-reveal img { clip-path: none; transform: none; }
+}

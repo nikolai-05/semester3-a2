@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242424">
+  <title>AVEN — Fragrance for what’s next</title>
+  <meta name="description" content="AVEN is a contemporary fragrance house creating distinctive scents inspired by mood, memory, and self-expression.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Progressive enhancement: reveal animations only hide content if JavaScript is running.
+       If script.js has not signalled it is ready within 3s, the class is removed and everything shows. -->
+  <script>
+    (function (root) {
+      if (!('IntersectionObserver' in window)) return;
+      root.classList.add('js');
+      setTimeout(function () { if (!window.__avenReady) root.classList.remove('js'); }, 3000);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="wordmark" href="#top" aria-label="AVEN home">AVEN</a>
+  <nav class="nav__links" id="menu" aria-label="Primary">
+    <a href="#fragrances">Fragrances</a>
+    <a href="#story">About</a>
+    <a href="#newsletter">Journal</a>
+  </nav>
+  <a class="btn btn--small" href="#newsletter">Join waitlist <i>→</i></a>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero__photo">
+      <img src="images/hero-bottle.jpg" alt="Black and white photograph of a dark glass perfume bottle with a polished metal cap" fetchpriority="high">
+    </figure>
+    <div class="hero__content">
+      <p class="eyebrow">Fragrance for what’s next.</p>
+      <h1 id="hero-title" class="hero__title">
+        <span>MORE</span>
+        <span>THAN A</span>
+        <span><em>SCENT.</em></span>
+      </h1>
+      <a class="btn" href="#fragrances">Explore the collection <i>→</i></a>
+    </div>
+    <p class="hero__meta" aria-hidden="true"><span>N°01</span> Autumn / Winter 2026</p>
+  </section>
+
+  <!-- Brand story: portrait fills the left half; text and botanical stack in the right half -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <figure class="story__portrait img-reveal">
+      <img loading="lazy" decoding="async" src="images/story-portrait.jpg" alt="Black and white portrait of a woman in a knit beanie and wool coat, looking into the camera">
+    </figure>
+    <div class="story__text">
+      <h2 id="story-title" class="reveal">BOLD BY<br><em>NATURE.</em></h2>
+      <p class="reveal">AVEN is a contemporary fragrance house creating distinctive scents inspired by mood, memory, and self-expression.</p>
+      <a class="link" href="#newsletter">Discover our story <i>→</i></a>
+    </div>
+    <figure class="story__botanical img-reveal">
+      <img loading="lazy" decoding="async" src="images/story-botanical.jpg" alt="A single full white chrysanthemum against a soft wall, photographed in monochrome">
+    </figure>
+  </section>
+
+  <!-- Fragrance collection: three full-height campaign panels -->
+  <section class="collection" id="fragrances" aria-labelledby="collection-title">
+    <header class="collection__head">
+      <h2 id="collection-title" class="reveal">FIND YOUR<br><em>SIGNATURE.</em></h2>
+      <div class="reveal">
+        <p>Three distinct fragrances. One unforgettable impression.</p>
+        <a class="link" href="#noir">Explore all fragrances <i>→</i></a>
+      </div>
+    </header>
+
+    <article class="fragrance fragrance--noir" id="noir">
+      <figure class="fragrance__photo img-reveal">
+        <img loading="lazy" decoding="async" src="images/noir.jpg" alt="Faceted glass perfume bottle in low light between two sculpted objects">
+      </figure>
+      <div class="fragrance__text">
+        <span class="label">N°01</span>
+        <h3 class="reveal">Noir</h3>
+        <p class="reveal">Deep. Timeless.</p>
+        <a class="link" href="#newsletter" data-interest="Noir">Join the Noir waitlist <i>→</i></a>
+      </div>
+    </article>
+
+    <article class="fragrance fragrance--blanc" id="blanc">
+      <div class="fragrance__text">
+        <span class="label">N°02</span>
+        <h3 class="reveal">Blanc</h3>
+        <p class="reveal">Clean. Refined.</p>
+        <a class="link" href="#newsletter" data-interest="Blanc">Join the Blanc waitlist <i>→</i></a>
+      </div>
+      <figure class="fragrance__photo img-reveal">
+        <img loading="lazy" decoding="async" src="images/blanc.jpg" alt="Flat lay of a clear glass perfume bottle with a black ribbon, a fragrance box, silver rings and a silk scarf">
+      </figure>
+    </article>
+
+    <article class="fragrance fragrance--eclat" id="eclat">
+      <figure class="fragrance__photo img-reveal">
+        <img loading="lazy" decoding="async" src="images/eclat.jpg" alt="Glass perfume bottle with a cork cap lying on sunlit stone paving, dry leaves around it">
+      </figure>
+      <div class="fragrance__text">
+        <span class="label">N°03</span>
+        <h3 class="reveal">Éclat</h3>
+        <p class="reveal">Fresh. Energetic.</p>
+        <a class="link" href="#newsletter" data-interest="Éclat">Join the Éclat waitlist <i>→</i></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+    <p class="label newsletter__label">Journal — Updates</p>
+    <h2 id="newsletter-title" class="reveal">STAY IN<br>THE KNOW.</h2>
+    <div class="newsletter__form-wrap reveal">
+      <p>Get exclusive updates, new releases, and more.</p>
+      <p id="form-interest" class="newsletter__interest" hidden></p>
+      <form id="newsletter-form" novalidate>
+        <label for="email" class="sr">Email address</label>
+        <input id="email" name="user_email" type="email" inputmode="email" placeholder="Enter your email" autocomplete="email" aria-describedby="form-status" required>
+        <button type="submit">Sign up <i>→</i></button>
+      </form>
+      <p id="form-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <a class="wordmark wordmark--lg" href="#top">AVEN</a>
+  <nav aria-label="Footer">
+    <a href="#story">About</a>
+    <a href="#newsletter">Journal</a>
+  </nav>
+  <div class="footer__social">
+    <a href="#contact" data-site-link="instagram">Instagram</a>
+    <a href="#contact" data-site-link="pinterest">Pinterest</a>
+    <a href="#contact" data-site-link="contact">Contact</a>
+  </div>
+  <p>© 2026 AVEN. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
